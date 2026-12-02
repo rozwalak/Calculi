@@ -7,10 +7,11 @@ This folder contains a Snakemake workflow for mapping ancient metagenomic reads 
 - Linux
 - Conda or Mamba
 - Snakemake 7 or newer
+- Panmap v0.2.1 installed locally ([release page](https://github.com/amkram/panmap/releases/tag/v0.2.1))
 - FASTQ reads, a PanMAN pangenome, and the matching Panmap index
 - Enough disk space for intermediate BAM files and results (BAM files can be large)
 
-Snakemake creates separate Conda environments for Panmap and the other workflow tools when run with `--use-conda`.
+Install Panmap v0.2.1 locally before running the workflow. The default configuration expects the executable at `panmap/build/bin/panmap`; if you install it elsewhere, update `panmap.executable` in `config/config.yaml`. Snakemake creates Conda environments for the other workflow tools when run with `--use-conda`.
 
 ## 1. Install Snakemake
 
@@ -70,4 +71,4 @@ The main combined summary is `results/all_summary.tsv`; per-project and per-samp
 - `workflow/rules/`: Snakemake rules
 - `workflow/scripts/`: helper scripts used by the rules
 - `workflow/envs/`: Conda environments for rule tools
-- Panmap and the other command-line tools are installed into rule-specific Conda environments from `workflow/envs/`
+- Supporting command-line tools are installed into rule-specific Conda environments from `workflow/envs/`
