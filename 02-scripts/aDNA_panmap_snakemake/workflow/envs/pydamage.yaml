@@ -1,0 +1,7 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - pydamage=1.0
+  - samtools=1.21
+  - python=3.11

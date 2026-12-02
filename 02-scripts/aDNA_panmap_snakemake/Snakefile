@@ -1,0 +1,33 @@
+"""Config-driven panmap workflow entry point."""
+
+from snakemake.utils import min_version
+import os
+
+min_version("7.0")
+
+configfile: "config/config.yaml"
+
+include: "workflow/rules/common.smk"
+include: "workflow/rules/metadata.smk"
+include: "workflow/rules/panmap.smk"
+include: "workflow/rules/mapping_statistics.smk"
+include: "workflow/rules/pydamage.smk"
+include: "workflow/rules/summary.smk"
+
+
+rule all:
+    input:
+        [os.path.join("results", "projects", project, project + "_summary.tsv") for project in PROJECTS],
+        [os.path.join("results", "projects", project, sample, "mapping_statistics", sample + "_mapping_stats.png") for project, sample in SAMPLE_PAIRS],
+        [os.path.join("results", "projects", project, sample, "mapping_statistics", sample + "_mapping_stats.svg") for project, sample in SAMPLE_PAIRS],
+        [os.path.join("results", "projects", project, sample, "logs", "status", "pydamage.json") for project, sample in SAMPLE_PAIRS],
+        "results/all_summary.tsv",
+        [os.path.join("results", "projects", project, project + "_consensus_breadth50.fna") for project in PROJECTS],
+        [os.path.join("results", "projects", project, project + "_breadth50_plots") for project in PROJECTS],
+        "results/all_consensus_breadth50_depth3.fna",
+        "results/all_consensus_breadth50_depth3_plots",
+        "results/all_consensus.fna",
+        "results/all_plots",
+        "results/all_vcf",
+        "results/all_damage_plots",
+        "results/all_covered_positions",

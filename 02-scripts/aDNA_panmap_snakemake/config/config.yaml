@@ -1,0 +1,34 @@
+# Example configuration using the small paired-end test dataset in input/.
+# Relative paths are resolved from aDNA_panmap_snakemake/ (the Snakemake working directory).
+pangenome: input/Calculiviruses_reoriented.panman
+panmap_index: input/Calculiviruses_reoriented.panman.idx
+
+projects:
+  ExampleProject:
+    samplesheet: input/samplesheet_template.tsv
+
+panmap:
+  executable: panmap/build/bin/panmap
+  threads: 16
+  aligner: bwa
+  deduplicate: false
+  min_seed_quality: 20
+  kmer: 15
+  syncmer: 8
+  lmer: 1
+  trim_start: 7
+  trim_end: 7
+  mask_left: 3
+  mask_right: 3
+  clip: false
+  min_depth: 3
+  force_leaf: false
+
+mapping_statistics:
+  minimum_depth: 3
+  breadth_threshold: 50
+  breadth_column: breadth_depth3
+  window_size: 100
+
+pydamage:
+  threads: 4
